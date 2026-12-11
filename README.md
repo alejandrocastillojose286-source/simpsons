@@ -24,3 +24,9 @@ Las interacciones de las pantallas se ejecutan en el navegador; el servidor Expr
 ## Imágenes
 
 Las imágenes de referencia enlazadas en los HTML originales requieren autenticación de Google. Se sustituyeron por fotos de Unsplash guardadas localmente en `public/img/` para que el sitio no dependa de esos enlaces privados. Son fotos de ambiente (no imágenes oficiales de la serie); sus fuentes directas son [rosquillas](https://images.unsplash.com/photo-1551024601-bec78aea704b), [sala de estar](https://images.unsplash.com/photo-1600210492486-724fe5c67fb0) y [ciudad](https://images.unsplash.com/photo-1519501025264-65ba15a82390).
+
+![Rosquillas](public/img/donut.jpg)
+
+![Sala de estar](public/img/living-room.jpg)
+
+![Ciudad](public/img/springfield.jpg)
