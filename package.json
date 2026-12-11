@@ -1,0 +1,24 @@
+{
+  "name": "springfield-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Archivo interactivo de Springfield construido con Node.js y Express",
+  "main": "index.js",
+  "scripts": {
+    "build": "tailwindcss -i ./config/tailwind.css -o ./public/css/app.css --minify",
+    "prestart": "npm run build",
+    "start": "node index.js",
+    "test": "node --test",
+    "check": "node --check index.js && node --check public/js/app.js && node --check tailwind.config.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

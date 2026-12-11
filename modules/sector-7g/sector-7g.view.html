@@ -1,0 +1,369 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sector 7G — Panel de Control Nuclear · Springfield.tv</title>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&amp;family=Commissioner:wght@400;600&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap;
+      direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    @keyframes steamRise {
+      0% { transform: translateY(0) scale(0.9); opacity: 0.7; }
+      50% { transform: translateY(-10px) scale(1.08); opacity: 0.95; }
+      100% { transform: translateY(-20px) scale(1.15); opacity: 0; }
+    }
+    @keyframes consoleShake {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      20% { transform: translateX(-6px) rotate(-1deg); }
+      40% { transform: translateX(6px) rotate(1deg); }
+      60% { transform: translateX(-4px) rotate(-0.5deg); }
+      80% { transform: translateX(4px) rotate(0.5deg); }
+    }
+    @keyframes corePulse {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.04); opacity: 1; }
+    }
+    .animate-steam {
+      animation: steamRise 3.2s ease-out infinite;
+    }
+    .animate-console-shake {
+      animation: consoleShake 0.5s ease-in-out;
+    }
+    .animate-core-pulse {
+      animation: corePulse 2.2s ease-in-out infinite;
+    }
+    .perspective-stage {
+      perspective: 1100px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-steam, .animate-console-shake, .animate-core-pulse {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-simpson-yellow selection:text-light-on-primary-container">
+
+  <div class="min-h-screen flex flex-col" data-stitch-vh="min-h-screen===min-h-screen">
+
+    <!-- STICKY TOP NAV BAR (Shell idéntico al grupo de navegación) -->
+    <header class="sticky top-0 z-50 h-16 bg-light-surface/95 border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto h-full px-page-margin flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xl">
+          <a href="/" class="inline-flex items-center gap-gutter-sm no-underline text-light-on-surface group">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-simpson-yellow border border-light-on-surface shadow-[2px_2px_0px_#1F1B10] group-hover:-rotate-6 transition-transform duration-kinetic-tilt ease-kinetic-tilt">
+              <span class="font-mono text-label-sm font-bold text-light-on-primary-container">▲</span>
+            </span>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg tracking-tight text-light-on-surface">Springfield<span class="text-light-secondary">.tv</span></span>
+          </a>
+
+          <nav id="primary-navigation" aria-label="Navegación principal" class="primary-navigation hidden md:flex items-center gap-gutter-lg">
+            <a href="/" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface no-underline transition-colors duration-state-change">Inicio</a>
+            <a href="/#salon" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface no-underline transition-colors duration-state-change">Salón 742</a>
+            <a href="/#personajes" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface no-underline transition-colors duration-state-change">Personajes</a>
+            <a href="#consola" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface no-underline border-b-2 border-light-on-surface pb-0.5">Sector 7G</a>
+            <a href="/#mapa" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface no-underline transition-colors duration-state-change">Mapa</a>
+          </nav>
+          <button type="button" class="navigation-toggle inline-flex md:hidden items-center justify-center w-10 h-10 rounded-md border border-light-on-surface bg-light-surface" data-nav-toggle aria-label="Abrir navegación" aria-controls="primary-navigation" aria-expanded="false">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary text-light-on-secondary font-mono uppercase">
+            <span class="api-status-dot inline-block w-2 h-2 rounded-full bg-simpson-yellow" data-api-status data-state="loading" aria-label="Conectando con el servidor"></span>
+            <span data-design-text-token="label-sm" class="text-label-sm">36 TEMPORADAS</span>
+          </span>
+
+          <button id="btn-reset-plant" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-primary-container text-light-on-primary-container border border-light-on-surface shadow-[3px_3px_0px_#1F1B10] hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#1F1B10] active:translate-y-0 transition-transform duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">restart_alt</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Reiniciar turno</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="consola" class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- ENCABEZADO DEL PANEL NUCLEAR + SELECTOR DE ÁNGULO -->
+      <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-sm py-gutter-xs rounded-full bg-simpson-yellow border border-light-on-surface -rotate-1">
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm uppercase text-light-on-primary-container">PLANTA NUCLEAR DE SPRINGFIELD · SECTOR 7G</span>
+          </div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">
+            Panel de control de seguridad nuclear.
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose">
+            Ajusta las barras de refrigeración, vigila la temperatura del reactor y resiste la tentación de pulsar el botón rojo de emergencia.
+          </p>
+        </div>
+
+        <!-- Selector de ángulo de consola -->
+        <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+          <div role="tablist" aria-label="Ángulo de consola" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-md bg-light-surface-container border border-light-outline-variant">
+            <button role="tab" data-tilt="0" aria-selected="true" class="tilt-tab inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-primary-container text-light-on-primary-container border border-light-on-surface font-label text-label-lg cursor-pointer">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg">Consola 0°</span>
+            </button>
+            <button role="tab" data-tilt="-2" aria-selected="false" class="tilt-tab inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg cursor-pointer">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">view_in_ar</span>
+              <span data-design-text-token="label-lg">Inclinada -2°</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- BANNER DE ALERTA (visible en simulacro de fusión) -->
+      <div id="meltdown-banner" hidden class="rounded-md bg-lisa-coral text-light-on-surface border-2 border-light-on-surface p-gutter-md shadow-[4px_4px_0px_#1F1B10] flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">warning</span>
+          <div>
+            <p data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">¡D&#39;OH! Alerta de fusión en el Sector 7G</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">El Sr. Burns está revisando las cámaras. Baja la potencia o reinicia el turno.</p>
+          </div>
+        </div>
+        <button id="btn-fix-meltdown" type="button" class="px-gutter-md py-gutter-sm rounded-md bg-simpson-yellow text-light-on-primary-container border border-light-on-surface font-label text-label-lg cursor-pointer">
+          Estabilizar núcleo
+        </button>
+      </div>
+
+      <!-- FILA DE 4 MÉTRICAS KPI -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+        <!-- KPI 1: Días sin accidentes -->
+        <article class="rounded-md bg-light-surface-container-lowest border-2 border-light-on-surface p-gutter-lg shadow-[4px_4px_0px_#1F1B10] -rotate-1 hover:rotate-0 transition-transform duration-kinetic-tilt flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm uppercase text-light-on-surface-variant">DÍAS SIN ACCIDENTES</span>
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface" aria-hidden="true">shield</span>
+          </div>
+          <p id="kpi-days" class="font-display text-headline-lg text-light-on-surface tabular-nums">0</p>
+          <div class="flex items-center gap-gutter-xs">
+            <button id="btn-add-day" type="button" class="px-gutter-sm py-gutter-xs rounded-md bg-carpet-teal text-light-on-surface border border-light-on-surface font-mono text-label-sm cursor-pointer">+1 DÍA</button>
+            <button id="btn-nap-homer" type="button" class="px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container text-light-on-surface border border-light-outline-variant font-mono text-label-sm cursor-pointer">SIESTA</button>
+          </div>
+        </article>
+
+        <!-- KPI 2: Temperatura del núcleo -->
+        <article class="rounded-md bg-light-surface-container-lowest border-2 border-light-on-surface p-gutter-lg shadow-[4px_4px_0px_#1F1B10] rotate-1 hover:rotate-0 transition-transform duration-kinetic-tilt flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm uppercase text-light-on-surface-variant">TEMPERATURA NÚCLEO</span>
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface" aria-hidden="true">thermostat</span>
+          </div>
+          <p id="kpi-temp" class="font-display text-headline-lg text-light-on-surface tabular-nums">482 °C</p>
+          <span id="kpi-temp-status" class="self-start px-gutter-sm py-gutter-xs rounded-full bg-simpson-yellow text-light-on-primary-container border border-light-on-surface font-mono text-label-sm uppercase">ESTABLE</span>
+        </article>
+
+        <!-- KPI 3: Reserva de donas -->
+        <article class="rounded-md bg-light-surface-container-lowest border-2 border-light-on-surface p-gutter-lg shadow-[4px_4px_0px_#1F1B10] -rotate-1 hover:rotate-0 transition-transform duration-kinetic-tilt flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm uppercase text-light-on-surface-variant">RESERVA DE DONAS</span>
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface" aria-hidden="true">bakery_dining</span>
+          </div>
+          <p id="kpi-donuts" class="font-display text-headline-lg text-light-on-surface tabular-nums">3 / 12</p>
+          <div class="flex items-center gap-gutter-xs">
+            <button id="btn-eat-donut" type="button" class="px-gutter-sm py-gutter-xs rounded-md bg-living-room-pink text-light-on-surface border border-light-on-surface font-mono text-label-sm cursor-pointer">COMER -1</button>
+            <button id="btn-refill-donut" type="button" class="px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container text-light-on-surface border border-light-outline-variant font-mono text-label-sm cursor-pointer">REPONER</button>
+          </div>
+        </article>
+
+        <!-- KPI 4: Humor del Sr. Burns -->
+        <article class="rounded-md bg-light-inverse-surface text-light-inverse-on-surface border-2 border-light-on-surface p-gutter-lg shadow-[4px_4px_0px_#FED90F] rotate-1 hover:rotate-0 transition-transform duration-kinetic-tilt flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm uppercase text-simpson-yellow">SR. BURNS</span>
+            <span class="material-symbols-outlined text-title-lg text-simpson-yellow" aria-hidden="true">visibility</span>
+          </div>
+          <p id="kpi-burns" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-inverse-on-surface">«Excelente...»</p>
+          <span class="font-mono text-label-sm text-dark-on-surface-variant uppercase">OFICINA CENTRAL · CÁMARA 01</span>
+        </article>
+      </section>
+
+      <!-- CONSOLA PRINCIPAL: REACTOR ANIMADO + BARRAS DE CONTROL + BOTÓN ROJO -->
+      <section id="console-stage" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start perspective-stage transition-transform duration-kinetic-tilt ease-kinetic-tilt">
+
+        <!-- Panel Izquierdo (7 cols): Esquema animado del Reactor + Controles -->
+        <div class="lg:col-span-7 rounded-lg bg-light-surface-container-lowest border-2 border-light-on-surface p-gutter-lg shadow-[6px_6px_0px_#1F1B10] flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-md">
+            <div>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm uppercase text-light-secondary">ESQUEMA EN VIVO · REACTOR T-437</span>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Torres de enfriamiento y barras de control</h2>
+            </div>
+            <span id="reactor-mw" class="px-gutter-md py-gutter-xs rounded-full bg-simpson-yellow text-light-on-primary-container border border-light-on-surface font-mono text-mono-md font-bold tabular-nums">620 MW</span>
+          </div>
+
+          <!-- Escena SVG animada de la Planta Nuclear -->
+          <div class="relative rounded-md bg-light-surface-container border-2 border-light-on-surface p-gutter-md overflow-hidden flex items-center justify-center">
+            <svg viewBox="0 0 520 210" class="w-full h-52" aria-label="Diagrama animado de las torres de enfriamiento y núcleo nuclear">
+              <!-- Cielo suave -->
+              <rect x="0" y="0" width="520" height="165" fill="#FBF3E0"></rect>
+              <!-- Suelo -->
+              <rect x="0" y="165" width="520" height="45" fill="#00A896" stroke="#1F1B10" stroke-width="2"></rect>
+
+              <!-- Vapor animado sobre Torre 1 -->
+              <g class="animate-steam" style="transform-box: fill-box; transform-origin: center;">
+                <ellipse cx="115" cy="36" rx="22" ry="12" fill="#FFFFFF" stroke="#1F1B10" stroke-width="2"></ellipse>
+                <ellipse cx="135" cy="26" rx="16" ry="10" fill="#FFFFFF" stroke="#1F1B10" stroke-width="2"></ellipse>
+              </g>
+              <!-- Vapor animado sobre Torre 2 -->
+              <g class="animate-steam" style="animation-delay: 1.4s; transform-box: fill-box; transform-origin: center;">
+                <ellipse cx="245" cy="34" rx="22" ry="12" fill="#FFFFFF" stroke="#1F1B10" stroke-width="2"></ellipse>
+                <ellipse cx="264" cy="24" rx="15" ry="9" fill="#FFFFFF" stroke="#1F1B10" stroke-width="2"></ellipse>
+              </g>
+
+              <!-- Torre de enfriamiento 1 -->
+              <path d="M80 165 Q95 105 90 52 L140 52 Q135 105 150 165 Z" fill="#EAE2CF" stroke="#1F1B10" stroke-width="2.5"></path>
+              <!-- Torre de enfriamiento 2 -->
+              <path d="M210 165 Q225 105 220 52 L270 52 Q265 105 280 165 Z" fill="#EAE2CF" stroke="#1F1B10" stroke-width="2.5"></path>
+
+              <!-- Edificio del Reactor + Núcleo pulsante -->
+              <rect x="325" y="76" width="150" height="89" rx="6" fill="#F69EC4" stroke="#1F1B10" stroke-width="2.5"></rect>
+              <rect x="345" y="94" width="110" height="54" rx="4" fill="#1F1B10"></rect>
+              <!-- Barras animadas dentro del núcleo -->
+              <rect id="core-bar-1" x="362" y="102" width="14" height="38" rx="2" fill="#FED90F" class="animate-core-pulse" style="transform-box: fill-box; transform-origin: center;"></rect>
+              <rect id="core-bar-2" x="393" y="102" width="14" height="38" rx="2" fill="#59DBC7" class="animate-core-pulse" style="animation-delay: 0.4s; transform-box: fill-box; transform-origin: center;"></rect>
+              <rect id="core-bar-3" x="424" y="102" width="14" height="38" rx="2" fill="#FED90F" class="animate-core-pulse" style="animation-delay: 0.8s; transform-box: fill-box; transform-origin: center;"></rect>
+            </svg>
+          </div>
+
+          <!-- Controles de Barras de Enfriamiento y Botón Rojo -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <div class="rounded-md bg-light-surface-container border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-label-sm uppercase text-light-on-surface-variant">BARRA A</span>
+                <span id="val-rod-a" class="font-mono text-mono-md font-bold text-light-on-surface tabular-nums">65%</span>
+              </div>
+              <input id="slider-rod-a" type="range" min="10" max="100" value="65" aria-label="Control barra A" class="w-full accent-light-secondary cursor-pointer">
+            </div>
+
+            <div class="rounded-md bg-light-surface-container border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-label-sm uppercase text-light-on-surface-variant">BARRA B</span>
+                <span id="val-rod-b" class="font-mono text-mono-md font-bold text-light-on-surface tabular-nums">50%</span>
+              </div>
+              <input id="slider-rod-b" type="range" min="10" max="100" value="50" aria-label="Control barra B" class="w-full accent-light-secondary cursor-pointer">
+            </div>
+
+            <!-- Botón Rojo (No pulsar) -->
+            <button id="btn-red-emergency" type="button" class="rounded-md bg-lisa-coral text-light-on-surface border-2 border-light-on-surface p-gutter-md shadow-[4px_4px_0px_#1F1B10] hover:-translate-y-0.5 active:translate-y-0 transition-transform duration-state-change flex flex-col items-center justify-center gap-gutter-xs cursor-pointer">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">emergency</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">NO PULSAR</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel Derecho (5 cols): Registro de Consola + Checklist de Homer -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+          <!-- Registro en vivo -->
+          <div class="rounded-lg bg-light-inverse-surface text-light-inverse-on-surface border-2 border-light-on-surface p-gutter-lg shadow-[6px_6px_0px_#FED90F]">
+            <div class="flex items-center justify-between pb-gutter-sm mb-gutter-md border-b border-dark-outline-variant">
+              <span class="font-mono text-label-sm uppercase text-simpson-yellow">▲ TELEMETRÍA SECTOR 7G</span>
+              <span class="font-mono text-label-sm text-dark-secondary">EN LÍNEA</span>
+            </div>
+            <div id="plant-log" class="font-mono text-mono-md flex flex-col gap-gutter-sm min-h-40">
+              <p class="text-simpson-yellow">▲ sector7g-os --turno=homer.simpson</p>
+              <p class="text-dark-secondary">✓ Barras de grafito calibradas al 65% / 50%</p>
+              <p class="text-light-inverse-on-surface">✓ Sirena de radiación silenciada con cinta adhesiva</p>
+              <p class="text-dark-on-surface-variant">Mueve las barras o pulsa el botón rojo para ver eventos...</p>
+            </div>
+          </div>
+
+          <!-- Lista de tareas de Homer -->
+          <article class="rounded-md bg-light-surface-container-lowest border-2 border-light-on-surface p-gutter-lg shadow-[4px_4px_0px_#1F1B10] flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Protocolo de Homer</h3>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-living-room-pink text-light-on-surface border border-light-on-surface font-mono text-label-sm">TURNO DÍA</span>
+            </header>
+            <div class="flex flex-col gap-gutter-sm">
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" checked class="rounded-sm border-light-on-surface text-light-secondary focus:ring-light-secondary">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Ignorar luz roja intermitente en el panel 4</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" checked class="rounded-sm border-light-on-surface text-light-secondary focus:ring-light-secondary">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Colocar foto de Maggie sobre «No lo olvides»</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" class="rounded-sm border-light-on-surface text-light-secondary focus:ring-light-secondary">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Leer manual de seguridad (opcional)</span>
+              </label>
+            </div>
+          </article>
+        </div>
+
+      </section>
+
+      <!-- TABLA DE TURNOS DEL PERSONAL -->
+      <section class="rounded-md bg-light-surface-container-lowest border-2 border-light-on-surface p-gutter-lg shadow-[4px_4px_0px_#1F1B10] flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <div>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm uppercase text-light-secondary">PERSONAL DE PLANTA</span>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Turnos activos en Springfield</h2>
+          </div>
+          <span class="font-mono text-label-sm text-light-on-surface-variant uppercase tabular-nums">4 OPERADORES</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b-2 border-light-on-surface font-mono text-label-sm uppercase text-light-on-surface-variant">
+                <th class="py-gutter-sm pr-gutter-md">Operador</th>
+                <th class="py-gutter-sm pr-gutter-md">Sector</th>
+                <th class="py-gutter-sm pr-gutter-md">Estado</th>
+                <th class="py-gutter-sm text-right">Rosquillas</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant font-body text-body-md">
+              <tr>
+                <td class="py-gutter-sm pr-gutter-md font-semibold text-light-on-surface">Homer Simpson</td>
+                <td class="py-gutter-sm pr-gutter-md text-light-on-surface-variant">Sector 7G · Seguridad</td>
+                <td class="py-gutter-sm pr-gutter-md"><span class="px-gutter-sm py-gutter-xs rounded-full bg-simpson-yellow text-light-on-primary-container border border-light-on-surface font-mono text-label-sm">SIESTA</span></td>
+                <td class="py-gutter-sm text-right font-mono tabular-nums">12</td>
+              </tr>
+              <tr>
+                <td class="py-gutter-sm pr-gutter-md font-semibold text-light-on-surface">Lenny Leonard</td>
+                <td class="py-gutter-sm pr-gutter-md text-light-on-surface-variant">Sector 7G · Turbinas</td>
+                <td class="py-gutter-sm pr-gutter-md"><span class="px-gutter-sm py-gutter-xs rounded-full bg-carpet-teal text-light-on-surface border border-light-on-surface font-mono text-label-sm">ACTIVO</span></td>
+                <td class="py-gutter-sm text-right font-mono tabular-nums">2</td>
+              </tr>
+              <tr>
+                <td class="py-gutter-sm pr-gutter-md font-semibold text-light-on-surface">Carl Carlson</td>
+                <td class="py-gutter-sm pr-gutter-md text-light-on-surface-variant">Sector 7G · Supervisión</td>
+                <td class="py-gutter-sm pr-gutter-md"><span class="px-gutter-sm py-gutter-xs rounded-full bg-carpet-teal text-light-on-surface border border-light-on-surface font-mono text-label-sm">ACTIVO</span></td>
+                <td class="py-gutter-sm text-right font-mono tabular-nums">1</td>
+              </tr>
+              <tr>
+                <td class="py-gutter-sm pr-gutter-md font-semibold text-light-on-surface">Waylon Smithers</td>
+                <td class="py-gutter-sm pr-gutter-md text-light-on-surface-variant">Ala Ejecutiva · Dirección</td>
+                <td class="py-gutter-sm pr-gutter-md"><span class="px-gutter-sm py-gutter-xs rounded-full bg-living-room-pink text-light-on-surface border border-light-on-surface font-mono text-label-sm">ATENTO</span></td>
+                <td class="py-gutter-sm text-right font-mono tabular-nums">0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER COMPACTO -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-low py-gutter-lg">
+      <div class="max-w-7xl mx-auto px-page-margin flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-mono text-label-sm font-bold text-light-on-surface">▲ SPRINGFIELD.TV</span>
+          <span class="font-body text-body-md text-light-on-surface-variant">742 Evergreen Terrace · Archivo interactivo</span>
+        </div>
+        <span class="font-mono text-label-sm uppercase text-light-on-surface-variant">D&#39;OH! · HECHO CON RITMO Y COLOR</span>
+      </div>
+    </footer>
+
+  </div>
+
+
+
+
+  <script src="/js/app.js" defer></script>
+</body></html>
